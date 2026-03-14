@@ -1,0 +1,31 @@
+
+syntax = "proto3";
+package stock;
+option java_multiple_files = true;
+option java_package = "com.stock";
+option java_outer_classname = "StockProto";
+
+
+service StockTradingService{
+
+  //UNARY
+  rpc getStockPrice(StockRequest) returns (StockResponse);
+
+  //server streaming
+  rpc suscribeStock(StockRequest) returns (stream StockResponse );
+
+}
+
+message StockRequest{
+  string symbol = 1;
+}
+
+message StockResponse{
+
+  string symbol = 1;
+  double price = 2;
+  string timeStamp = 3;
+
+}
+
+
